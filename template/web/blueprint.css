@@ -1,0 +1,839 @@
+/* BLUEPRINT / Mechanical keys and a separate, calibrated strip for the days of the year.
+   Never resize the canvas, the calendar, or their invisible hit surfaces here. */
+html[data-edition=blueprint] {
+  --p: clamp(18px, 2.55vw, 64px);
+  --bp-night: #031867;
+  --bp-text: #edfaff;
+  --bp-sub: #bcd9ff;
+  --bp-on: #d8edb1;
+  --progress-fill: var(--bp-on);
+  --progress-bed: #547bce;
+  --bp-line: #86caff61;
+  --bp-panel: #09236ccc;
+  --bp-key: #153b91;
+  --bp-down: #d8edb1;
+  --bp-lip: inset 0 -1px #0003;
+  --bp-active: inset 0 -1px #2039153b;
+  --bp-inset: inset 0 0 0 1px #8ab1ff40;
+  --bp-gap: clamp(12px, 2.7dvh, 36px);
+  --bp-top: max(var(--bp-gap), env(safe-area-inset-top));
+  --bp-bottom: max(var(--bp-gap), env(safe-area-inset-bottom));
+  --bp-play: clamp(150px,12.6vw,170px);
+  --bp-tools: 173px;
+  --bp-gutter: clamp(22px,2.1vw,42px);
+  font: 440 14px/1.4 "Geist Mono Variable","PingFang SC","Microsoft YaHei",monospace;
+  font-variant-numeric: tabular-nums;
+  background: var(--bp-night);
+  color: var(--bp-text);
+}
+html[data-edition=blueprint] .app {
+  background: radial-gradient(ellipse at 50% 48%,#0734c0 0%,var(--bp-night) 84%);
+}
+html[data-edition=blueprint] .app :is(button,a,input,[tabindex]):focus-visible {
+  outline: 2px solid var(--bp-on);
+  outline-offset: 3px;
+}
+html[data-edition=blueprint] .app .edge {
+  background: none;
+}
+html[data-edition=blueprint] :is(.movie,.detail) .edge {
+  background: linear-gradient(180deg,#00114d66,transparent 15%,transparent 72%,#000e4ace 94%);
+}
+html[data-edition=blueprint] .mast {
+  inset: var(--bp-top) var(--p) auto;
+  height: 44px;
+  gap: clamp(14px,1.65vw,36px);
+  text-shadow: none;
+}
+html[data-edition=blueprint] .mast aside {
+  order: 2;
+  gap: 7px;
+}
+html[data-edition=blueprint] .mast .brand {
+  gap: 11px;
+  text-align: left;
+  text-shadow: none;
+}
+html[data-edition=blueprint] .mast .brand .signature {
+  width: 39px;
+  height: 39px;
+  color: var(--bp-text);
+}
+html[data-edition=blueprint] .mast .brand b {
+  font: 660 20px/1 var(--mono);
+  letter-spacing: -.055em;
+}
+html[data-edition=blueprint] .app .mast .brand em {
+  display: block;
+  margin-top: 6px;
+  font: 520 11px/1 var(--mono);
+  text-transform: none;
+  color: var(--bp-sub);
+  letter-spacing: .096em;
+}
+html[data-edition=blueprint] .mast .brand:hover .signature { color: var(--bp-on); }
+html[data-edition=blueprint] .mast :is(.icon,.review),
+html[data-edition=blueprint] .tools .icon,
+html[data-edition=blueprint] .transport button,
+html[data-edition=blueprint] .icon.exit,
+html[data-edition=blueprint] .info .icon,
+html[data-edition=blueprint] .reader .flip,
+html[data-edition=blueprint] .sheets button,
+html[data-edition=blueprint] .albumTools button {
+  border: 1px solid #629affab;
+  background: var(--bp-key);
+  box-shadow: var(--bp-lip);
+  color: var(--bp-text);
+  border-radius: 4px;
+  transition: box-shadow .13s, background-color .13s, transform .13s, color .13s;
+  backdrop-filter: none;
+}
+html[data-edition=blueprint] .mast :is(.icon,.review),
+html[data-edition=blueprint] .tools .icon {
+  width: 37px;
+  height: 36px;
+}
+html[data-edition=blueprint] .mast .review {
+  padding: 0 12px;
+  width: auto;
+}
+html[data-edition=blueprint] :is(.icon,.tools,.sheets,.flip,.transport,.review,.albumTools) svg {
+  stroke-width: 1.9;
+}
+html[data-edition=blueprint] .app :is(.icon,.review,.flip,.sheets button,.transport button,.albumTools button):is(:hover,:focus-visible),
+html[data-edition=blueprint] .app.displaced .tools .center {
+  color: white;
+  background: #2359c2;
+
+  transform: translateY(-1px);
+}
+html[data-edition=blueprint] .app .albumTools [aria-pressed=true] {
+  color: #091e5d;
+  background: var(--bp-down);
+  border-color: #d8edb1;
+  box-shadow: var(--bp-active);
+}
+html[data-edition=blueprint] .app :is(.icon,.review,.flip,.sheets button,.transport button,.albumTools button):active {
+  transform: translateY(1px);
+  box-shadow: inset 0 0 0 1px #b1caff61,0 1px #010d49;
+}
+
+/* The four view switches use the same 18-unit pixel grid. */
+html[data-edition=blueprint] .mast .tabs {
+  display: flex;
+  position: absolute;
+  padding: 5px 5px 9px;
+  width: auto;
+  gap: 6px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+html[data-edition=blueprint] .mast .tabs button {
+  min-width: 0;
+  width: auto;
+  padding: 0 14px;
+  height: 35px;
+  gap: 8px;
+  border-radius: 4px;
+  border: 1px solid #629affab;
+  background: var(--bp-key);
+  color: #edfaff;
+  box-shadow: var(--bp-lip);
+  font: 530 13px/1 var(--mono);
+  letter-spacing: .08em;
+  white-space: nowrap;
+  transition: transform .16s,background-color .15s,box-shadow .15s;
+}
+html[data-edition=blueprint] .mast .tabs button::after { display: none; }
+html[data-edition=blueprint] .mast .tabs button svg { display: none; }
+html[data-edition=blueprint] .mast .tabs button::before {
+  content: "";
+  width: 21px;
+  height: 21px;
+  background: currentColor;
+  mask: var(--bp-icon) center/contain no-repeat;
+  transition: transform .25s cubic-bezier(.2,.68,.24,1.46);
+}
+html[data-edition=blueprint] .mast .tabs button[aria-label="星轨"] {
+  --bp-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 18 18'%3E%3Cpath d='M12 1h5v1h1v4h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1H9v1H7v1H5v1H1v-1H0v-4h1v-2h1V9h1V8h1V7h1V6h1V5h2V4h1V3h2V2h1zm0 2v1h-2v1H8v1H7v1H6v1H5v1H4v1H3v2H2v3h3v-1h2v-1h2v-1h2v-1h1v-1h1V9h1V8h1V6h1V3zM13 0h4v4h-4zM1 9h3v3H1zM7 8h1V7h3v1h1v2h-1v1H8v-1H7z' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+html[data-edition=blueprint] .mast .tabs button[aria-label="星系"] {
+  --bp-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 18 18'%3E%3Cpath d='M8 0h5v1H9v1H6v1H5v1H4v2H3v4h1v2h1v1h1v1h4v-1h1v-1h1v-1h1V8h-1V6h-2V5H8V4h5v1h1v1h1v2h1v5h-1v1h-1v1h-1v1h-2v1H9v1H4v-1h4v-1h2v-1H6v-1H4v-1H3v-1H2v-2H1V5h1V4h1V3h1V2h2V1h2zM7 7h4v4H7zM15 1h2v2h-2zM0 14h2v2H0z'/%3E%3C/svg%3E");
+}
+html[data-edition=blueprint] .mast .tabs button[aria-label="矩阵"] {
+  --bp-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 18 18'%3E%3Cpath d='M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z'/%3E%3C/svg%3E");
+}
+html[data-edition=blueprint] .mast .tabs button[aria-label="日历"] {
+  --bp-icon: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 18 18'%3E%3Cpath d='M4 0h2v2h6V0h2v2h3v15H1V2h3zM3 6v9h12V6zM5 7h2v2H5zM8 7h2v2H8zM11 7h2v2h-2zM5 11h2v2H5zM8 11h2v2H8z' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+html[data-edition=blueprint] .mast .tabs button:hover {
+  transform: translateY(-1px);
+  background: #2457bb;
+}
+html[data-edition=blueprint] .mast .tabs button:hover::before { transform: translateY(-1px) scale(1.12); }
+html[data-edition=blueprint] .mast .tabs button[aria-pressed=true] {
+  border-color: #d8edb1;
+  box-shadow: var(--bp-active);
+  color: #061d63;
+  background: var(--bp-down);
+}
+html[data-edition=blueprint] .mast .tabs button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 0 0 1px #b1caff61;
+}
+@media (min-width: 850px) and (min-height: 540px) and (aspect-ratio > 9/10) {
+  html[data-edition=blueprint] :is(.v0,.v1) .mast .tabs {
+    --bp-size: clamp(54px,min(5.2vw,8.7dvh),86px);
+    flex-direction: column;
+    left: 0;
+    top: calc(46dvh - var(--bp-top));
+    transform: translateY(-50%);
+    padding: 7px 7px 11px;
+    gap: 9px;
+  }
+  html[data-edition=blueprint] :is(.v0,.v1) .mast .tabs button {
+    width: var(--bp-size);
+    height: var(--bp-size);
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(12px,1vw,15px);
+    padding: 0;
+  }
+  html[data-edition=blueprint] :is(.v0,.v1) .mast .tabs button::before {
+    width: calc(var(--bp-size) * .42);
+    height: calc(var(--bp-size) * .42);
+  }
+}
+
+/* Fold the masthead title into the instrument strip above the volume. */
+html[data-edition=blueprint] .app:not(.movie) .intro {
+  top: calc(var(--bp-top) + 21px);
+  flex-direction: row;
+  color: var(--bp-text);
+  gap: 12px;
+  padding: 7px 14px;
+
+  z-index: 4;
+}
+html[data-edition=blueprint] .app:not(.movie) .intro h1 {
+  font: 700 19px/1 var(--mono);
+  color: var(--bp-on);
+  letter-spacing: -.04em;
+  padding: 0;
+}
+html[data-edition=blueprint] .app:not(.movie) .intro .sub {
+  font: 530 12px/1 var(--mono);
+  color: var(--bp-text);
+  letter-spacing: .12em;
+  text-indent: 0;
+  white-space: nowrap;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 1px solid #68a4fa98;
+}
+html[data-edition=blueprint] .app:not(.movie) .intro .sub i { display: none; }
+html[data-edition=blueprint] .movie h1 {
+  font-weight: 560;
+  font-size: min(10vw,18dvh);
+  color: var(--bp-text);
+
+}
+html[data-edition=blueprint] .movie .sub { color: var(--bp-on); }
+
+/* Bottom deck. Keep the hit strip borderless: the cursor-to-date mapping
+   is defined in its content box, including the first and last half-ticks. */
+html[data-edition=blueprint] .app .footnote {
+  inset: auto var(--p) var(--bp-bottom);
+  padding: 0 14px;
+  height: 80px;
+  border-top: 1px solid var(--bp-line);
+}
+html[data-edition=blueprint] .footnote .go {
+  display: grid;
+  grid-template-columns: 52px auto;
+  grid-template-rows: 21px 31px;
+  text-shadow: none;
+  text-align: left;
+  height: auto;
+  width: var(--bp-play);
+  justify-content: start;
+  gap: 0 clamp(11px,1.1vw,20px);
+  transform: none;
+}
+html[data-edition=blueprint] .go span {
+  grid-row: span 2;
+  width: 52px;
+  height: 49px;
+  align-self: start;
+  background: var(--bp-down);
+  border: 1px solid #d8edb1;
+  color: #051852;
+  border-radius: 4px;
+  box-shadow: var(--bp-active);
+  backdrop-filter: none;
+  transition: transform .14s,box-shadow .14s;
+}
+html[data-edition=blueprint] .go span::after { display: none; }
+html[data-edition=blueprint] .go span svg { width: 22px; height: 22px; }
+html[data-edition=blueprint] .go:hover span {
+  transform: translateY(-1px);
+  background: #e1ff88;
+  scale: 1;
+  box-shadow: var(--bp-active);
+}
+html[data-edition=blueprint] .go:active span {
+  transform: translateY(1px);
+  box-shadow: 0 1px #688b15;
+}
+html[data-edition=blueprint] .go .playtext {
+  text-align: left;
+  color: var(--bp-sub);
+  font: 540 12px/1 var(--mono);
+  letter-spacing: .19em;
+}
+html[data-edition=blueprint] .go em {
+  text-align: left;
+  color: var(--bp-text);
+  font: 510 clamp(18px,1.65vw,28px)/1 var(--mono);
+  letter-spacing: -.045em;
+}
+html[data-edition=blueprint] .tools { gap: 6px; }
+html[data-edition=blueprint] .tools i {
+  margin: 0 3px;
+  background: #71a7ff8c;
+  height: 25px;
+}
+html[data-edition=blueprint] .tools .icon {
+  width: 36px;
+  height: 39px;
+  margin-top: -3px;
+}
+html[data-edition=blueprint] .app .rail {
+  left: calc(var(--p) + var(--bp-play) + var(--bp-gutter));
+  right: calc(var(--p) + var(--bp-tools) + max(32px,var(--bp-gutter)));
+  bottom: calc(var(--bp-bottom) + 13px);
+  height: 56px;
+  background: #09216663;
+  box-shadow: var(--bp-inset);
+}
+html[data-edition=blueprint] .rail>button {
+  align-items: center;
+  gap: 0;
+  transform: none;
+}
+html[data-edition=blueprint] .rail>button + button { box-shadow: inset 1px 0 #78aeff35; }
+html[data-edition=blueprint] .rail>button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 510 12px/1 var(--mono);
+  letter-spacing: .04em;
+  height: 22px;
+  width: 100%;
+  color: #d6e7ff;
+  border-block-start: 1px solid #5787dc9e;
+  background: #428bff22;
+  text-decoration: none;
+}
+html[data-edition=blueprint] .rail>button:is(:hover,[aria-current=date],:focus-visible) span {
+  background: var(--bp-on);
+  color: #031047;
+  font-weight: 730;
+}
+html[data-edition=blueprint] .rail .sticks { height: 30px; padding: 0; }
+html[data-edition=blueprint] .rail:not(.scrubbable) .sticks { margin-bottom: 3px; }
+html[data-edition=blueprint] .rail .sticks i {
+  display: block;
+  min-width: 0;
+  width: 1.5px;
+  max-width: 2.4%;
+  background: color-mix(in srgb,var(--tint) 69%,#caf9ff);
+}
+html[data-edition=blueprint] .rail button:is(:hover,[aria-current=date]) .sticks i {
+  background: var(--bp-on);
+  box-shadow: 0 0 3px #d3fb624d;
+  transform: scaleY(1.1);
+}
+html[data-edition=blueprint] .rail .needle::before {
+  border-radius: 0;
+  width: 7px;
+  height: 5px;
+  translate: -3px 0;
+  background: var(--bp-on);
+}
+html[data-edition=blueprint] .app:is(.detail,.flat) .rail {
+  left: calc(var(--p) + 14px);
+}
+html[data-edition=blueprint] .app.detail .rail { right: calc(var(--p) + 14px); }
+html[data-edition=blueprint] .app.v2 { --bp-tools: 206px; }
+html[data-edition=blueprint] .app.v2:has(.pageTool) { --bp-tools: 298px; }
+html[data-edition=blueprint] .albumTools { gap: 6px; }
+html[data-edition=blueprint] .albumTools button { padding: 0 8px; height: 39px; margin-top: -3px; }
+html[data-edition=blueprint] .albumTools button[aria-pressed=true]::after { display: none; }
+html[data-edition=blueprint] .albumTools small { font-weight: 640; }
+html[data-edition=blueprint] .pageTool { gap: 4px; }
+html[data-edition=blueprint] .pageTool button { width: 26px; padding: 0; }
+html[data-edition=blueprint] .tools .pageTool span { padding-inline: 2px; }
+html[data-edition=blueprint] .albumTools + .icon { flex-shrink: 0; }
+
+/* Inspected notes, plates and single-day dials. */
+html[data-edition=blueprint] .app :is(#anchor,.tip,.c3-hover,.noteDate,#tracker span,.hold) {
+  background: #001457f2;
+  color: #ecfbff;
+  border: 1px solid #89ceff;
+  border-radius: 2px;
+  box-shadow: 3px 3px #00115d91;
+  font-family: var(--mono);
+}
+html[data-edition=blueprint] .app :is(#anchor b,.tip,.noteDate b,#tracker span) { color: var(--bp-on); }
+html[data-edition=blueprint] .rail .tip { bottom: 65px; }
+html[data-edition=blueprint] .app #tracker::before,
+html[data-edition=blueprint] .app #pinned.pin::before {
+  border-color: var(--bp-on);
+  box-shadow: 0 0 9px #d4ff4770;
+  border-radius: 0;
+}
+html[data-edition=blueprint] .exposure strong {
+  font: 540 min(13vw,9.5dvh)/1 var(--mono);
+  letter-spacing: -.06em;
+}
+html[data-edition=blueprint] .exposure.prints strong { font-size: min(10vw,6.4dvh); }
+html[data-edition=blueprint] .exposure span { color: var(--bp-text); }
+html[data-edition=blueprint] .cal3d canvas {
+  background: radial-gradient(ellipse at 50% 47%,#153571 0%,#091733 80%);
+}
+html[data-edition=blueprint] .app .cal3d .c3-head { color: var(--bp-text); }
+html[data-edition=blueprint] .cal3d .c3-head button {
+  background: #082784db;
+  border: 1px solid #94c5ff6b;
+  color: #effbff;
+  height: 33px;
+  border-radius: 3px;
+  padding: 0 9px;
+  box-shadow: 0 2px #041455;
+}
+html[data-edition=blueprint] .cal3d .c3-head > div { gap: 5px; }
+html[data-edition=blueprint] .cal3d .c3-head .c3-title {
+  font: 540 14px/1 var(--mono);
+  color: var(--bp-on);
+}
+html[data-edition=blueprint] .cal3d .c3-head button:hover,
+html[data-edition=blueprint] .cal3d .c3-actions button:focus-visible {
+  color: #041450;
+  background: var(--bp-on);
+}
+html[data-edition=blueprint] .app.v2:not(.detail) .indexGrid span,
+html[data-edition=blueprint] .app .fallback small { color: #d9ecff; }
+html[data-edition=blueprint] .indexGrid span .original { color: var(--bp-on); }
+html[data-edition=blueprint] .indexGrid span .drawn { color: #b2d4ff; }
+html[data-edition=blueprint] .app :is(.indexGrid,.fallback) button:is(:hover,:focus-visible) {
+  outline: 1px solid var(--bp-on);
+  outline-offset: 0;
+  box-shadow: inset 0 0 18px #c8ff3912;
+}
+html[data-edition=blueprint] .hit i,
+html[data-edition=blueprint] .backlink > * {
+  color: var(--bp-text);
+  border: 1px solid #6dacffcf;
+  background: #032887c7;
+  border-radius: 2px;
+}
+html[data-edition=blueprint] .caption :is(.tagline,.supplement),
+html[data-edition=blueprint] .app .filmcap > span,
+html[data-edition=blueprint] .app .dates,
+html[data-edition=blueprint] .app .outro { color: var(--bp-sub); }
+html[data-edition=blueprint] .caption :is(.tagline > span,.supplement > a span,.sheets span) {
+  color: var(--bp-on);
+  font-weight: 550;
+}
+html[data-edition=blueprint] .caption .idea {
+  font-family: "Geist Variable","PingFang SC",sans-serif;
+  font-weight: 490;
+  text-shadow: 0 2px 10px #001455;
+}
+html[data-edition=blueprint] .reader .left { left: var(--p); }
+html[data-edition=blueprint] .reader .right { right: var(--p); }
+html[data-edition=blueprint] .sheets { gap: 11px; }
+html[data-edition=blueprint] .sheets button { width: 29px; height: 27px; }
+html[data-edition=blueprint] .sheets button svg { height: 15px; }
+html[data-edition=blueprint] .transport {
+  padding: 8px 12px 12px;
+  background: var(--bp-panel);
+  border: 1px solid var(--bp-line);
+  border-radius: 5px;
+  font: 530 16px/1 var(--mono);
+}
+html[data-edition=blueprint] .transport button:first-child {
+  background: var(--bp-down);
+  color: #021558;
+  box-shadow: var(--bp-active);
+}
+html[data-edition=blueprint] .transport input::-webkit-slider-thumb {
+  width: 10px;
+  height: 20px;
+  background: var(--bp-on);
+  border-radius: 0;
+  box-shadow: 0 0 10px #d3fc617e;
+}
+html[data-edition=blueprint] dialog.lightbox {
+  background: #010d41f9;
+}
+html[data-edition=blueprint] .lightbox .sheets { padding: 6px 8px 10px; background: var(--bp-panel); }
+html[data-edition=blueprint] dialog.info {
+  background: var(--bp-panel);
+  border: 1px solid #68acff;
+  border-radius: 5px;
+  color: var(--bp-text);
+  box-shadow: inset 0 1px #c2ecff8a,4px 5px #00104a,0 25px 84px #00072d94;
+}
+html[data-edition=blueprint] dialog.info::backdrop { background: #000d4db3; backdrop-filter: blur(13px); }
+html[data-edition=blueprint] dialog.info section { background: #041c71a1; }
+html[data-edition=blueprint] dialog.info p,
+html[data-edition=blueprint] dialog.info .credits { color: #ddedff; }
+html[data-edition=blueprint] dialog.info .privateMessage { color: #ffda8e; }
+html[data-edition=blueprint] dialog.info .micro,
+html[data-edition=blueprint] dialog.info .guide svg { color: var(--bp-on); }
+html[data-edition=blueprint] dialog.info h2 { font: 640 clamp(19px,6.15vw,25px)/1.22 var(--mono); letter-spacing: -.03em; }
+html[data-edition=blueprint] dialog.info .guide { border-color: var(--bp-line); }
+
+html[data-edition=blueprint] .app.flat .tools i { display: none; }
+html[data-edition=blueprint] .app.flat.v2 { --bp-tools: 140px; }
+html[data-edition=blueprint] .app.flat.v2:has(.pageTool) { --bp-tools: 230px; }
+
+/* Local reading desk. The writing and media retain their own typography. */
+html[data-edition=blueprint] dialog[data-ai-library] {
+  --al-line: #80bfff47;
+  --al-ice: var(--bp-on);
+  --al-low: var(--bp-sub);
+  background: #02124f;
+  color: var(--bp-text);
+}
+html[data-edition=blueprint] dialog[data-ai-library]::backdrop,
+html[data-edition=blueprint] dialog[data-ai-library] .al-gallery,
+html[data-edition=blueprint] dialog[data-ai-library] .al-gallery::backdrop {
+  background: #000b37;
+}
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-head,.al-footer) {
+  background: var(--bp-panel);
+  font-family: var(--mono);
+}
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-side,.na-axis,.na-d,.na-m) { background: #061d70; }
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-search,.al-photos button,.al-album-grid button,.na-grid .na-cell,.na-rail button) {
+  background: #051959;
+  border-radius: 2px;
+}
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-row,.al-time time,.al-controls,.al-pages i,.al-month) { color: #d3eaff; }
+html[data-edition=blueprint] dialog[data-ai-library] .al-search input::placeholder { color: var(--al-low); }
+html[data-edition=blueprint] dialog[data-ai-library] .na-point::before {
+  border-radius: 0;
+  background: #bdeeff;
+}
+html[data-edition=blueprint] dialog[data-ai-library] .na-point[data-current=true]::before,
+html[data-edition=blueprint] dialog[data-ai-library] .na-rail button[data-current=true] span {
+  background: var(--bp-on);
+  box-shadow: 0 0 7px #bcff756b;
+}
+html[data-edition=blueprint] dialog[data-ai-library] .al-tag,
+html[data-edition=blueprint] dialog[data-ai-library] .na-grid [data-hot=true] { background: #0a348d; }
+html[data-edition=blueprint] dialog[data-ai-library] :is(button,a,select,.al-month,.na-rail button) { border-radius: 3px; }
+html[data-edition=blueprint] dialog[data-ai-library] .al-row[aria-selected=true],
+html[data-edition=blueprint] dialog[data-ai-library] .na-grid .na-cell[aria-current] { background: #1644ba; }
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-close,.al-back,.al-switch,.al-originals):is(:hover,:focus-visible),
+html[data-edition=blueprint] dialog[data-ai-library] :is(button,a,.al-row[aria-selected=false]):hover {
+  background: #1442ac;
+  color: white;
+}
+html[data-edition=blueprint] dialog[data-ai-library] .al-head :is(.al-close,.al-switch,.al-originals) {
+  color: var(--bp-text);
+  background: var(--bp-key);
+  box-shadow: var(--bp-lip);
+  border: 1px solid #80bfff73;
+}
+html[data-edition=blueprint] dialog[data-ai-library] .al-head :is(.al-close,.al-switch,.al-originals):is(:hover,:focus-visible) {
+  color: #061753;
+  background: var(--bp-down);
+  box-shadow: var(--bp-active);
+}
+html[data-edition=blueprint] dialog[data-ai-library] :is(.al-body mark,.na-rail button[aria-pressed=true]),
+html[data-edition=blueprint] dialog[data-ai-library] ::selection { background: var(--bp-on); color: #03124b; }
+
+@media (max-width: 1060px) {
+  html[data-edition=blueprint] .mast .review {
+    width: 36px;
+    padding: 0;
+  }
+  html[data-edition=blueprint] .mast .review span { display: none; }
+  html[data-edition=blueprint] .mast .tabs button { padding-inline: 9px; gap: 6px; }
+}
+@media (max-width: 900px) {
+  html[data-edition=blueprint] .mast .brand b { font-size: 17px; }
+  html[data-edition=blueprint] .mast .brand .signature { width: 33px; height: 33px; }
+  html[data-edition=blueprint] .mast :is(.icon,.review) { width: 33px; height: 32px; }
+  html[data-edition=blueprint] .mast .tabs button { padding-inline: 7px; font-size: 12px; }
+}
+@media (max-width: 720px), (max-aspect-ratio: 9/10) {
+  html[data-edition=blueprint] {
+    --p: clamp(11px,3.6vw,23px);
+    --bp-gap: clamp(9px,1.8dvh,22px);
+  }
+  html[data-edition=blueprint] .mast { height: 34px; gap: 14px; }
+  html[data-edition=blueprint] .app .mast .brand { gap: 8px; }
+  html[data-edition=blueprint] .app .mast .brand b { font-size: 16px; }
+  html[data-edition=blueprint] .app .mast .brand em { font-size: 10px; margin-top: 4px; }
+  html[data-edition=blueprint] .app .mast .brand svg { width: 31px; height: 31px; }
+  html[data-edition=blueprint] .mast aside { gap: 5px; }
+  html[data-edition=blueprint] .app .mast :is(.icon,.review) {
+    width: 33px;
+    height: 32px;
+  }
+  html[data-edition=blueprint] .mast aside .icon svg { width: 17px; height: 17px; }
+  html[data-edition=blueprint] .app .mast .extra { display: inline-flex; }
+  html[data-edition=blueprint] .app .mast .tabs {
+    position: absolute;
+    left: 50%;
+    top: 46px;
+    transform: translateX(-50%);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 1fr;
+    width: min(100%,490px);
+    padding: 4px 4px 8px;
+    gap: 5px;
+  }
+  html[data-edition=blueprint] .app .mast .tabs button {
+    flex-direction: row;
+    width: 100%;
+    padding: 0;
+    height: 33px;
+    gap: 7px;
+  }
+  html[data-edition=blueprint] .mast .tabs button::before { width: 19px; height: 19px; }
+  html[data-edition=blueprint] .app:not(.movie) .intro { display: none; }
+  html[data-edition=blueprint] .app .footnote {
+    height: 118px;
+    padding: 9px 11px 0;
+    align-items: flex-start;
+  }
+  html[data-edition=blueprint] .app .footnote .go {
+    grid-template-rows: 16px 23px;
+    grid-template-columns: 40px min-content;
+    gap: 0 9px;
+    width: auto;
+  }
+  html[data-edition=blueprint] .go span {
+    width: 39px;
+    height: 36px;
+    grid-row: 1 / -1;
+  }
+  html[data-edition=blueprint] .go span svg { width: 17px; height: 17px; }
+  html[data-edition=blueprint] .go .playtext { font-size: 11px; letter-spacing: .11em; }
+  html[data-edition=blueprint] .app:not(.v2) .go em { display: block; }
+  html[data-edition=blueprint] .go em { font-size: 20px; }
+  html[data-edition=blueprint] .app .tools { gap: 5px; }
+  html[data-edition=blueprint] .app .tools .icon {
+    height: 35px;
+    width: clamp(31px,8.55vw,40px);
+    margin-top: 0;
+  }
+  html[data-edition=blueprint] .tools i { margin: 0 1px; }
+  html[data-edition=blueprint] .app .albumTools { gap: 6px; margin: 0; }
+  html[data-edition=blueprint] .albumTools button {
+    padding: 0 7px;
+    margin-top: 0;
+    height: 35px;
+  }
+  html[data-edition=blueprint] .pageTool button { width: 28px; padding: 0; }
+  html[data-edition=blueprint] .app .rail {
+    left: calc(var(--p) + 12px);
+    right: calc(var(--p) + 12px);
+    bottom: calc(var(--bp-bottom) + 10px);
+    height: 51px;
+  }
+  html[data-edition=blueprint] .rail .sticks i { max-width: 2.75%; }
+  html[data-edition=blueprint] .rail>button span { font-size: 11px; }
+  html[data-edition=blueprint] .rail .tip { bottom: 108px; }
+  html[data-edition=blueprint] .app .noteDate {
+    top: calc(var(--bp-top) + 104px);
+  }
+  html[data-edition=blueprint] .cal3d .c3-head {
+    top: calc(var(--bp-top) + 101px);
+    font-size: 11px;
+  }
+  html[data-edition=blueprint] .cal3d .c3-head > div { gap: 4px; }
+  html[data-edition=blueprint] .cal3d .c3-head button {
+    min-width: 28px;
+    height: 29px;
+    padding: 0 5px;
+    gap: 4px;
+  }
+  html[data-edition=blueprint] .cal3d .c3-head .c3-title { font-size: 12px; }
+  html[data-edition=blueprint] .reader .flip { width: min(6.4vw, 42px); height: 44px; }
+  html[data-edition=blueprint] .reader .flip::before {
+    content: "";
+    position: absolute;
+    inset: -1px -9px;
+  }
+  html[data-edition=blueprint] .reader .flip svg { width: 18px; }
+  html[data-edition=blueprint] .reader .left { left: 1vw; }
+  html[data-edition=blueprint] .reader .right { right: 1vw; }
+  html[data-edition=blueprint] .transport {
+    height: 53px;
+    padding: 6px 8px 10px;
+    gap: 7px;
+    font-size: 12px;
+    bottom: var(--bp-bottom);
+  }
+  html[data-edition=blueprint] .transport button { width: 31px; height: 32px; }
+}
+@media (max-aspect-ratio: 9/10) {
+  html[data-edition=blueprint] .app.flat .footnote { justify-content: center; }
+}
+@media (max-height: 720px) and (max-aspect-ratio: 9/10) {
+  html[data-edition=blueprint] .app .footnote { height: 110px; padding-top: 6px; }
+  html[data-edition=blueprint] .app .rail { bottom: calc(var(--bp-bottom) + 7px); height: 49px; }
+  html[data-edition=blueprint] .app .mast .tabs { top: 42px; }
+  html[data-edition=blueprint] .app .mast .tabs button { height: 31px; }
+}
+@media (max-width: 381px) {
+  html[data-edition=blueprint] .app .mast { gap: 8px; }
+  html[data-edition=blueprint] .app .mast .tabs button { gap: 5px; }
+  html[data-edition=blueprint] .app .mast .tabs button::before { width: 17px; height: 17px; }
+  html[data-edition=blueprint] .app .tools i { display: none; }
+  html[data-edition=blueprint] .app .albumTools { gap: 4px; }
+  html[data-edition=blueprint] .app .albumTools > button { padding: 0 5px; }
+  html[data-edition=blueprint] .app .albumTools:has(.pageTool) small { display: none; }
+  html[data-edition=blueprint] .app .cal3d .c3-head > div { gap: 2px; }
+  html[data-edition=blueprint] .app .cal3d .c3-head button { padding: 0 3px; min-width: 26px; }
+  html[data-edition=blueprint] .app .sheets { gap: 6px; }
+  html[data-edition=blueprint] .app .sheets button { width: 24px; }
+}
+@media (max-width: 350px) {
+  html[data-edition=blueprint] .personal .mast .extra { display: none; }
+  html[data-edition=blueprint] .app .albumTools .pageTool button { width: 23px; }
+}
+
+/* The short landscape console uses a single row with icon-only keys. */
+@media (max-height: 539px) and (aspect-ratio > 9/10), (max-width: 849px) and (aspect-ratio > 9/10) {
+  html[data-edition=blueprint] {
+    --p: clamp(8px,2vw,20px);
+    --bp-gap: 7px;
+  }
+  html[data-edition=blueprint] .app .mast { height: 31px; }
+  html[data-edition=blueprint] .app:not(.movie) .intro,
+  html[data-edition=blueprint] .app .mast .extra { display: none; }
+  html[data-edition=blueprint] .app .mast .brand .signature { width: 27px; height: 27px; }
+  html[data-edition=blueprint] .app .mast .brand b { font-size: 14px; }
+  html[data-edition=blueprint] .app .mast .brand em { font-size: 9px; margin-top: 3px; }
+  html[data-edition=blueprint] .app .mast .tabs {
+    transform: translate(-50%,-50%);
+    width: auto;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    padding: 2px 2px 6px;
+    border-radius: 5px;
+    gap: 4px;
+  }
+  html[data-edition=blueprint] .app .mast .tabs button {
+    width: auto;
+    padding: 0 8px;
+    height: 28px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  html[data-edition=blueprint] .app .mast .tabs button::before { width: 16px; height: 16px; }
+  html[data-edition=blueprint] .app .mast :is(.icon,.review) {
+    height: 28px;
+    width: 30px;
+    padding: 0;
+  }
+  html[data-edition=blueprint] .app .mast .review span { display: none; }
+  html[data-edition=blueprint] .app .mast aside { gap: 5px; }
+  html[data-edition=blueprint] .app .footnote {
+    height: 53px;
+    padding: 0 9px;
+    align-items: center;
+  }
+  html[data-edition=blueprint] .app .footnote .go {
+    grid-template-columns: 34px max-content;
+    grid-template-rows: 14px 19px;
+    gap: 0 7px;
+    width: auto;
+  }
+  html[data-edition=blueprint] .app .go span { width: 34px; height: 31px; }
+  html[data-edition=blueprint] .app .go span svg { width: 16px; height: 16px; }
+  html[data-edition=blueprint] .app .go .playtext { font-size: 9px; letter-spacing: .1em; }
+  html[data-edition=blueprint] .app .go em { display: block; font-size: 16px; }
+  html[data-edition=blueprint] .app .tools { gap: 4px; }
+  html[data-edition=blueprint] .app .tools i { display: none; }
+  html[data-edition=blueprint] .app .tools .icon {
+    width: 28px;
+    height: 30px;
+    margin-top: -3px;
+  }
+  html[data-edition=blueprint] .app .tools .icon svg { width: 15px; height: 15px; }
+  html[data-edition=blueprint] .app .tools .albumTools { gap: 4px; margin: 0; }
+  html[data-edition=blueprint] .app .albumTools > button {
+    height: 30px;
+    margin-top: -3px;
+    gap: 3px;
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  html[data-edition=blueprint] .app .albumTools small { font-size: 9px; }
+  html[data-edition=blueprint] .app .pageTool button { height: 29px; width: 22px; padding: 0; }
+  html[data-edition=blueprint] .app .rail {
+    height: 34px;
+    left: calc(var(--p) + 114px);
+    right: calc(var(--p) + 149px);
+    bottom: calc(var(--bp-bottom) + 10px);
+  }
+  html[data-edition=blueprint] .app.v2 .rail { right: calc(var(--p) + 182px); }
+  html[data-edition=blueprint] .app.v2:has(.pageTool) .rail { right: calc(var(--p) + 255px); }
+  html[data-edition=blueprint] .app.flat .rail { left: calc(var(--p) + 11px); }
+  html[data-edition=blueprint] .app .rail .sticks { height: 16px; scale: 1 .58; transform-origin: bottom; }
+  html[data-edition=blueprint] .app .rail .sticks i { max-width: 2.8%; }
+  html[data-edition=blueprint] .app .rail.scrubbable .sticks { bottom: 18px; }
+  html[data-edition=blueprint] .app .rail .needle { bottom: 16px; height: 18px; }
+  html[data-edition=blueprint] .app .rail.scrubbable > button { height: 16px; }
+  html[data-edition=blueprint] .app .rail .dial { top: 0; height: 18px; }
+  html[data-edition=blueprint] .app .rail .tip { bottom: 47px; }
+  html[data-edition=blueprint] .app .rail button span { font-size: 10px; height: 16px; }
+  html[data-edition=blueprint] .app .noteDate { top: 44px; }
+  html[data-edition=blueprint] .app .c3-head { top: 44px; }
+  html[data-edition=blueprint] .app .c3-head button { height: 26px; }
+  html[data-edition=blueprint] .transport {
+    height: 42px;
+    padding: 4px 8px 8px;
+    gap: 8px;
+    bottom: 3px;
+    font-size: 12px;
+  }
+  html[data-edition=blueprint] .transport button { width: 30px; height: 27px; }
+  html[data-edition=blueprint] .reader .sheets button { width: 24px; height: 22px; }
+  html[data-edition=blueprint] .reader .flip { width: 35px; height: 35px; }
+}
+@media (max-width: 600px) and (aspect-ratio > 9/10) {
+  html[data-edition=blueprint] .app .mast .tabs button span,
+  html[data-edition=blueprint] .app .footnote .go :is(em,.playtext),
+  html[data-edition=blueprint] .app .albumTools small { display: none; }
+  html[data-edition=blueprint] .app .rail { left: calc(var(--p) + 59px); }
+  html[data-edition=blueprint] .app.v2 .rail { right: calc(var(--p) + 135px); }
+  html[data-edition=blueprint] .app.v2:has(.pageTool) .rail { right: calc(var(--p) + 211px); }
+}
+@media (max-width: 445px) and (aspect-ratio > 9/10) {
+  html[data-edition=blueprint] .app .mast .brand .signature { display: none; }
+  html[data-edition=blueprint] .app .mast .brand b { display: block; font-size: 13px; }
+  html[data-edition=blueprint] .app .mast aside { gap: 2px; }
+  html[data-edition=blueprint] .app .mast aside :is(.icon,.review) { width: 24px; }
+  html[data-edition=blueprint] .app .mast .tabs button { padding-inline: 6px; }
+  html[data-edition=blueprint] .app .tools .icon { width: 24px; }
+  html[data-edition=blueprint] .app:not(.v2) .rail { right: calc(var(--p) + 127px); }
+  html[data-edition=blueprint] .app .rail button span { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-edition=blueprint] .app .mast .tabs button::before { transition: none; }
+}
+html[data-edition=blueprint] .app.still .mast .tabs button::before { transition: none; }

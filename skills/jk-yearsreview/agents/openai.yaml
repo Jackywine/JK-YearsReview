@@ -1,0 +1,7 @@
+interface:
+  display_name: "JK-YearsReview"
+  short_description: "用 flomo 年度导出 ZIP 制作四种风格的离线互动回顾，分开保存私人版与分享版"
+  default_prompt: "用 $jk-yearsreview 把这份 flomo 导出 ZIP 做成年度回顾，保留原图、日历和配乐。"
+  brand_color: "#B14025"
+policy:
+  allow_implicit_invocation: true

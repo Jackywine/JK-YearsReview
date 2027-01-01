@@ -1,0 +1,15 @@
+.DS_Store
+**/__pycache__/
+*.py[cod]
+node_modules
+template/dist/
+*.zip
+*.skill
+*.pending
+**/private/
+**/public/
+**/media/
+**/selection*.json
+**/links.json
+*.html
+!template/index.html

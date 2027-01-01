@@ -1,0 +1,108 @@
+.cal3d,
+.cal3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.cal3d canvas {
+  cursor: grab;
+  display: block;
+  background: radial-gradient(ellipse at 50% 46%, #04060d 0%, #010204 66%, #000 95%);
+}
+.cal3d .c3-hover {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  background: #080e19e8;
+  color: #d7ebff;
+  border: 1px solid #84bcf451;
+  box-shadow: 0 6px 30px #03081880;
+  backdrop-filter: blur(10px);
+  font: 12px/1.5 var(--mono);
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+.cal3d .c3-head {
+  position: absolute;
+  left: var(--p, 24px);
+  right: var(--p, 24px);
+  top: max(74px, 10.5dvh);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b4c7e2;
+  font-size: 13px;
+  pointer-events: none;
+}
+.cal3d .c3-head > div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+.cal3d .c3-head button {
+  min-width: 38px;
+  height: 40px;
+  pointer-events: auto;
+  gap: 7px;
+  border-radius: 20px;
+}
+.cal3d .c3-head .c3-title {
+  color: white;
+  font-size: 16px;
+  min-width: 74px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.cal3d .c3-head button:hover {
+  color: #fff;
+  background: #bddfff19;
+}
+.cal3d .c3-head > span {
+  font: 12px var(--mono);
+}
+.cal3d .c3-actions button {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  left: 50%;
+  top: 50%;
+}
+.cal3d .c3-actions button:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  padding: 12px 20px;
+  background: #080d19;
+  color: #fff;
+}
+@media (max-aspect-ratio: 92/100) {
+  .cal3d .c3-head {
+    top: 108px;
+    font-size: 12px;
+  }
+  .cal3d .c3-head button {
+    min-width: 31px;
+    gap: 4px;
+  }
+  .cal3d .c3-head .c3-title {
+    font-size: 14px;
+    min-width: 60px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .cal3d .c3-head {
+    top: 44px;
+  }
+  .cal3d .c3-head button {
+    height: 28px;
+  }
+}
